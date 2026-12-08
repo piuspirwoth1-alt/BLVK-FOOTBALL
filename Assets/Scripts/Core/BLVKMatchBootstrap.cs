@@ -40,8 +40,15 @@ public class BLVKMatchBootstrap : MonoBehaviour
         controller.height = 2f;
         controller.radius = 0.45f;
         player.AddComponent<PlayerController>();
-        Camera.main.transform.position = new Vector3(0f, 9f, -17f);
-        Camera.main.transform.rotation = Quaternion.Euler(18f, 0f, 0f);
+        Camera camera = Camera.main;
+        if (camera == null)
+        {
+            GameObject cameraObject = new GameObject("Main Camera");
+            cameraObject.tag = "MainCamera";
+            camera = cameraObject.AddComponent<Camera>();
+        }
+        camera.transform.position = new Vector3(0f, 9f, -17f);
+        camera.transform.rotation = Quaternion.Euler(18f, 0f, 0f);
     }
 
     private static void CreateBall()
