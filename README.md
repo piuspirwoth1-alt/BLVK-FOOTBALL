@@ -85,3 +85,14 @@ Team names and colours are prototype placeholders; no official crests, licensed 
 - Fixed a stray escaped newline in the touch-control source that would have caused a C# syntax error.
 
 This is still a small-sided prototype roster using capsule placeholders. The new controls and AI require Unity 6 compilation and on-device testing; no APK is claimed by this source update.
+
+
+### Full-team formation milestone
+
+- Expanded the home side to ten outfield players: one directly controlled player and nine formation teammates, plus a goalkeeper.
+- Expanded the away side to ten outfield players: one AI striker and nine formation teammates, plus a goalkeeper.
+- Spread both sides into defensive, midfield and forward lines across the generated pitch.
+- Moved the away striker into the attacking half of the away side.
+- Improved passing target selection so a controlled teammate can pass to another home player, including the original user-controlled player, without selecting itself.
+
+The roster now creates 22 player actors including both goalkeepers, but the outfield actors remain simple capsules and most AI players still use basic formation movement. This is a roster-count milestone, not a finished professional 11v11 simulation. Unity compilation, collision tuning, match balancing and Android device testing are still required.
