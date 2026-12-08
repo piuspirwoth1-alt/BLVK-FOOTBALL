@@ -13,7 +13,7 @@ public class BLVKMatchBootstrap : MonoBehaviour
     private void Start()
     {
         if (GameObject.Find("BLVK_Pitch") != null) return;
-        CreatePitch();
+        CreatePitch();\n        CreatePitchMarkings();
         CreatePlayer();
         CreateBall();
         CreateGoal(21f, true);
@@ -33,7 +33,44 @@ public class BLVKMatchBootstrap : MonoBehaviour
         pitch.GetComponent<Renderer>().material.color = new Color(0.12f, 0.42f, 0.18f);
     }
 
-    private static void CreatePlayer()
+
+    private static void CreatePitchMarkings()
+    {
+        Color lineColor = new Color(0.92f, 0.96f, 0.91f);
+        CreateMarking("BLVK_Center_Line", new Vector3(0f, 0.012f, 0f), new Vector3(30f, 0.025f, 0.12f), lineColor);
+        CreateMarking("BLVK_Touchline_Left", new Vector3(-14.8f, 0.012f, 0f), new Vector3(0.12f, 0.025f, 48f), lineColor);
+        CreateMarking("BLVK_Touchline_Right", new Vector3(14.8f, 0.012f, 0f), new Vector3(0.12f, 0.025f, 48f), lineColor);
+        CreateMarking("BLVK_Goal_Line_Top", new Vector3(0f, 0.012f, 23.8f), new Vector3(30f, 0.025f, 0.12f), lineColor);
+        CreateMarking("BLVK_Goal_Line_Bottom", new Vector3(0f, 0.012f, -23.8f), new Vector3(30f, 0.025f, 0.12f), lineColor);
+        CreateMarking("BLVK_Center_Circle_Top", new Vector3(0f, 0.014f, 5.8f), new Vector3(14f, 0.02f, 0.1f), lineColor);
+        CreateMarking("BLVK_Center_Circle_Bottom", new Vector3(0f, 0.014f, -5.8f), new Vector3(14f, 0.02f, 0.1f), lineColor);
+        CreateMarking("BLVK_Penalty_Box_Top", new Vector3(0f, 0.014f, 17.5f), new Vector3(16f, 0.02f, 0.12f), lineColor);
+        CreateMarking("BLVK_Penalty_Box_Bottom", new Vector3(0f, 0.014f, -17.5f), new Vector3(16f, 0.02f, 0.12f), lineColor);
+        CreateMarking("BLVK_Box_Left_Top", new Vector3(-8f, 0.014f, 20.6f), new Vector3(0.12f, 0.02f, 6.4f), lineColor);
+        CreateMarking("BLVK_Box_Right_Top", new Vector3(8f, 0.014f, 20.6f), new Vector3(0.12f, 0.02f, 6.4f), lineColor);
+        CreateMarking("BLVK_Box_Left_Bottom", new Vector3(-8f, 0.014f, -20.6f), new Vector3(0.12f, 0.02f, 6.4f), lineColor);
+        CreateMarking("BLVK_Box_Right_Bottom", new Vector3(8f, 0.014f, -20.6f), new Vector3(0.12f, 0.02f, 6.4f), lineColor);
+    }
+
+    private static void CreateMarking(string objectName, Vector3 position, Vector3 scale, Color color)
+    {
+        GameObject marking = GameObject.CreatePrimitive(PrimitiveType.Cube);
+        marking.name = objectName;
+        marking.transform.position = position;
+        marking.transform.localScale = scale;
+        marking.GetComponent<Renderer>().material.color = color;
+        Object.Destroy(marking.GetComponent<Collider>());
+    }
+
+    private static void CreateGoalkeeper(float zPosition, Color color)
+    {
+        GameObject keeper = GameObject.CreatePrimitive(PrimitiveType.Capsule);
+        keeper.name = zPosition > 0f ? "BLVK_Home_Goalkeeper" : "BLVK_Away_Goalkeeper";
+        keeper.GetComponent<Renderer>().material.color = color;
+        Object.Destroy(keeper.GetComponent<CapsuleCollider>());
+        keeper.AddComponent<BLVKGoalkeeperAI>().Initialize(zPosition);
+    }
+\n    private static void CreatePlayer()
     {
         GameObject player = GameObject.CreatePrimitive(PrimitiveType.Capsule);
         player.name = "BLVK_Player";
