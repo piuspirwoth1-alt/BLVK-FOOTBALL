@@ -54,3 +54,13 @@ The mobile control overlay now includes SHOOT, PASS and TACKLE actions. Passing 
 - Added two basic goalkeeper actors that track the ball laterally and attempt a clearance when it enters their immediate area.
 - Added touchlines, goal lines, a halfway line and rectangular penalty-area markings to the generated pitch.
 - Goalkeeper movement and ball clearances are early prototype AI and require tuning after Unity playtesting.
+
+
+### Team support and passing update
+
+- Added five supporting home-team players with lightweight formation-aware movement.
+- The PASS action now selects a forward teammate and directs the ball toward that player when a suitable target is available.
+- Replaced the placeholder centre-circle lines with a segmented circular pitch marking.
+- Repaired the match bootstrap source formatting so the scene-generation script has valid line breaks.
+
+This remains an early gameplay prototype: teammate movement and pass selection need Unity playtesting and tuning. The current scene still uses placeholder capsule players and does not yet contain a full 22-player match, licensed teams, animations, or online multiplayer.
