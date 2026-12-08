@@ -20,9 +20,8 @@ public class PlayerController : MonoBehaviour
 
     private void Update()
     {
-        float x = Input.GetAxisRaw("Horizontal");
-        float z = Input.GetAxisRaw("Vertical");
-        Vector3 input = new Vector3(x, 0f, z);
+        Vector2 moveInput = BLVKTouchControls.Move;
+        Vector3 input = new Vector3(moveInput.x, 0f, moveInput.y);
         if (input.sqrMagnitude > 1f) input.Normalize();
 
         if (input.sqrMagnitude > 0.01f)
@@ -38,7 +37,7 @@ public class PlayerController : MonoBehaviour
         verticalVelocity.y += Physics.gravity.y * Time.deltaTime;
         controller.Move((input * moveSpeed + verticalVelocity) * Time.deltaTime);
 
-        if (Input.GetKeyDown(KeyCode.Space))
+        if (Input.GetKeyDown(KeyCode.Space) || BLVKTouchControls.KickPressed)
             KickBall();
     }
 
