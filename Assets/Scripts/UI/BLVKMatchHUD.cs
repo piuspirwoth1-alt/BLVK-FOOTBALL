@@ -11,6 +11,10 @@ public class BLVKMatchHUD : MonoBehaviour
     private void Start() => cameraFollow = Camera.main != null
         ? Camera.main.GetComponent<BLVKCameraFollow>() : null;
 
+    private string homeName = "HOME";
+    private string awayName = "AWAY";
+
+    public void SetTeamNames(string home, string away) { homeName = home; awayName = away; }
     public void AddHomeGoal() => homeScore++;
     public void AddAwayGoal() => awayScore++;
 
@@ -23,7 +27,7 @@ public class BLVKMatchHUD : MonoBehaviour
         GUI.Box(new Rect(Screen.width / 2f - 155f, 18f, 310f, 62f), GUIContent.none);
         GUI.color = Color.white;
         GUIStyle score = new GUIStyle(GUI.skin.label) { alignment = TextAnchor.MiddleCenter, fontSize = 25, fontStyle = FontStyle.Bold };
-        GUI.Label(new Rect(Screen.width / 2f - 145f, 22f, 290f, 34f), homeScore + "  -  " + awayScore, score);
+        GUI.Label(new Rect(Screen.width / 2f - 145f, 22f, 290f, 34f), homeName + "  " + homeScore + " - " + awayScore + "  " + awayName, score);
         GUIStyle clock = new GUIStyle(GUI.skin.label) { alignment = TextAnchor.MiddleCenter, fontSize = 13 };
         int minutes = Mathf.FloorToInt(elapsed / 60f);
         int seconds = Mathf.FloorToInt(elapsed % 60f);
