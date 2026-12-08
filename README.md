@@ -44,3 +44,7 @@ Keep the first playable build lightweight and responsive. Use original assets or
 5. Build an APK for direct phone testing or an AAB for Google Play.
 
 The scene setup utility also sets landscape orientation. The prototype has not yet been compiled or device-tested in this repository, so verify the Unity Console before creating a release build. An Android build also requires the Unity Android Build Support module (SDK, NDK and OpenJDK).
+
+### Latest gameplay update
+
+The mobile control overlay now includes SHOOT, PASS and TACKLE actions. Passing applies a lower, flatter impulse than shooting. Tackling at close range briefly interrupts the opponent and can knock the ball loose. These are prototype mechanics and still need playtesting and tuning in Unity on a real Android device.
