@@ -31,7 +31,7 @@ public class BLVKTouchControls : MonoBehaviour
         for (int i = 0; i < Input.touchCount; i++)
         {
             Touch touch = Input.GetTouch(i);
-            Vector2 point = new Vector2(touch.position.x, Screen.height - touch.position.y);
+            float uiScale = Mathf.Clamp(Screen.width / 900f, 0.75f, 1.35f);\n            Vector2 point = new Vector2(touch.position.x / uiScale, (Screen.height - touch.position.y) / uiScale);
             if (touch.phase == TouchPhase.Began)
             {
                 if (kickRect.Contains(point)) kickRequested = true;
