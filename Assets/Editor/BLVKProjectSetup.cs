@@ -1,6 +1,7 @@
 #if UNITY_EDITOR
 using System.IO;
 using UnityEditor;
+using UnityEditor.Build.Reporting;
 using UnityEditor.SceneManagement;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -32,7 +33,36 @@ public static class BLVKProjectSetup
         PlayerSettings.allowedAutorotateToLandscapeLeft = true;
         PlayerSettings.allowedAutorotateToLandscapeRight = true;
 
-        Debug.Log("BLVK Football prototype scene created. Add Android module in Unity Hub, then build APK/AAB.");
+        Debug.Log("BLVK Football prototype scene created.");
+    }
+
+    // Called by the GitHub Actions cloud build.
+    public static void BuildAndroid()
+    {
+        SetupPrototypeScene();
+
+        PlayerSettings.SetApplicationIdentifier(BuildTargetGroup.Android, "com.blvkfootball.game");
+        PlayerSettings.companyName = "BLVK";
+        PlayerSettings.productName = "BLVK FOOTBALL";
+        PlayerSettings.defaultInterfaceOrientation = UIOrientation.LandscapeLeft;
+        EditorUserBuildSettings.buildAppBundle = false;
+
+        const string output = "Build/Android/BLVKFootball.apk";
+        Directory.CreateDirectory("Build/Android");
+
+        BuildPlayerOptions options = new BuildPlayerOptions
+        {
+            scenes = new[] { "Assets/Scenes/BLVKMatch.unity" },
+            locationPathName = output,
+            target = BuildTarget.Android,
+            options = BuildOptions.None
+        };
+
+        BuildReport report = BuildPipeline.BuildPlayer(options);
+        if (report.summary.result != BuildResult.Succeeded)
+            throw new System.Exception("BLVK Football Android build failed: " + report.summary.result);
+
+        Debug.Log("BLVK Football APK created at " + output);
     }
 }
 #endif
