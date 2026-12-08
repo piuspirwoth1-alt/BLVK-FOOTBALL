@@ -13,6 +13,7 @@ public class BLVKMatchBootstrap : MonoBehaviour
     private void Start()
     {
         if (GameObject.Find("BLVK_Pitch") != null) return;
+        gameObject.AddComponent<BLVKAdaptiveQuality>();
         CreateLighting();
         gameObject.AddComponent<BLVKTeamSelectionMenu>().Initialize(this);
     }
