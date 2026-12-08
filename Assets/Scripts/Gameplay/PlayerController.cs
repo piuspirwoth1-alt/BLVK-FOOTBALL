@@ -60,6 +60,7 @@ public class PlayerController : MonoBehaviour
         float bestScore = float.MaxValue;
         foreach (BLVKTeammateAI teammate in teammates)
         {
+            if (!teammate.IsHomeTeam) continue;
             Vector3 offset = teammate.transform.position - transform.position;
             if (offset.z < -1.5f || offset.magnitude > 28f) continue;
             float score = offset.magnitude + Mathf.Abs(offset.x) * 0.18f;
