@@ -1,0 +1,44 @@
+name: BLVK FOOTBALL Android APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "Assets/**"
+      - "Packages/**"
+      - "ProjectSettings/**"
+      - ".github/workflows/android-apk.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  build-android:
+    name: Build Android APK
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out project
+        uses: actions/checkout@v4
+        with:
+          lfs: true
+
+      - name: Build with Unity 6
+        uses: game-ci/unity-builder@v4
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+        with:
+          projectPath: .
+          unityVersion: 6000.0.0f1
+          targetPlatform: Android
+          buildName: BLVKFootball
+          buildsPath: Build
+          customParameters: -executeMethod BLVKProjectSetup.BuildAndroid
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: BLVK-FOOTBALL-Android-APK
+          path: Build/Android/BLVKFootball.apk
+          if-no-files-found: error
+          retention-days: 14
