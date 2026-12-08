@@ -5,7 +5,6 @@ public class PlayerController : MonoBehaviour
 {
     [SerializeField] private float moveSpeed = 6f;
     [SerializeField] private float turnSpeed = 720f;
-    [SerializeField] private Transform kickOrigin;
     [SerializeField] private float kickRadius = 1.6f;
     [SerializeField] private float kickForce = 9f;
     [SerializeField] private float liftForce = 2f;
@@ -13,10 +12,7 @@ public class PlayerController : MonoBehaviour
     private CharacterController controller;
     private Vector3 verticalVelocity;
 
-    private void Awake()
-    {
-        controller = GetComponent<CharacterController>();
-    }
+    private void Awake() => controller = GetComponent<CharacterController>();
 
     private void Update()
     {
@@ -27,33 +23,46 @@ public class PlayerController : MonoBehaviour
         if (input.sqrMagnitude > 0.01f)
         {
             Quaternion target = Quaternion.LookRotation(input, Vector3.up);
-            transform.rotation = Quaternion.RotateTowards(
-                transform.rotation, target, turnSpeed * Time.deltaTime);
+            transform.rotation = Quaternion.RotateTowards(transform.rotation, target, turnSpeed * Time.deltaTime);
         }
 
-        if (controller.isGrounded && verticalVelocity.y < 0f)
-            verticalVelocity.y = -2f;
-
+        if (controller.isGrounded && verticalVelocity.y < 0f) verticalVelocity.y = -2f;
         verticalVelocity.y += Physics.gravity.y * Time.deltaTime;
         controller.Move((input * moveSpeed + verticalVelocity) * Time.deltaTime);
 
-        if (Input.GetKeyDown(KeyCode.Space) || BLVKTouchControls.ConsumeKick())
-            KickBall();
+        if (BLVKTouchControls.ConsumeKick()) ShootBall();
+        if (BLVKTouchControls.ConsumePass()) PassBall();
+        if (BLVKTouchControls.ConsumeTackle()) TackleOpponent();
+    }
+
+    private BallController FindNearbyBall()
+    {
+        BallController ball = FindFirstObjectByType<BallController>();
+        if (ball == null || Vector3.Distance(transform.position, ball.transform.position) > kickRadius + 0.35f)
+            return null;
+        return ball;
     }
 
     private void ShootBall()
     {
-        Vector3 origin = kickOrigin != null ? kickOrigin.position : transform.position + Vector3.up;
-        Collider[] hits = Physics.OverlapSphere(origin, kickRadius);
-        foreach (Collider hit in hits)
-        {
-            Rigidbody body = hit.attachedRigidbody;
-            if (body != null && hit.GetComponentInParent<BallController>() != null)
-            {
-                Vector3 direction = transform.forward + Vector3.up * (liftForce / kickForce);
-                body.AddForce(direction.normalized * kickForce, ForceMode.Impulse);
-                break;
-            }
-        }
+        BallController ball = FindNearbyBall();
+        if (ball == null) return;
+        Vector3 direction = transform.forward + Vector3.up * (liftForce / kickForce);
+        ball.GetComponent<Rigidbody>().AddForce(direction.normalized * kickForce, ForceMode.Impulse);
+    }
+
+    private void PassBall()
+    {
+        BallController ball = FindNearbyBall();
+        if (ball == null) return;
+        Vector3 direction = transform.forward + Vector3.up * 0.035f;
+        ball.GetComponent<Rigidbody>().AddForce(direction.normalized * 5.5f, ForceMode.Impulse);
+    }
+
+    private void TackleOpponent()
+    {
+        BLVKOpponentAI opponent = FindFirstObjectByType<BLVKOpponentAI>();
+        if (opponent == null || Vector3.Distance(transform.position, opponent.transform.position) > 2.2f) return;
+        opponent.ApplyTackle(transform.forward);
     }
 }
