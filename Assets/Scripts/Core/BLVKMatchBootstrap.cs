@@ -21,6 +21,7 @@ public class BLVKMatchBootstrap : MonoBehaviour
         CreateGoal(-21f, false);
         CreateOpponent();
         CreateHomeSupportPlayers();
+        CreateAwaySupportPlayers();
         CreateLighting();
         gameObject.AddComponent<BLVKTouchControls>();
         gameObject.AddComponent<BLVKMatchHUD>();
@@ -130,6 +131,29 @@ public class BLVKMatchBootstrap : MonoBehaviour
             controller.height = 2f;
             controller.radius = 0.45f;
             teammate.AddComponent<BLVKTeammateAI>().Initialize(positions[i], new Color(0.08f, 0.12f, 0.85f));
+        }
+    }
+
+    private static void CreateAwaySupportPlayers()
+    {
+        Vector3[] positions =
+        {
+            new Vector3(-8f, 1f, 3f),
+            new Vector3(8f, 1f, 3f),
+            new Vector3(-5f, 1f, -5f),
+            new Vector3(5f, 1f, -5f),
+            new Vector3(0f, 1f, -11f)
+        };
+
+        for (int i = 0; i < positions.Length; i++)
+        {
+            GameObject teammate = GameObject.CreatePrimitive(PrimitiveType.Capsule);
+            teammate.name = "BLVK_Away_Teammate_" + (i + 1);
+            Object.Destroy(teammate.GetComponent<CapsuleCollider>());
+            CharacterController controller = teammate.AddComponent<CharacterController>();
+            controller.height = 2f;
+            controller.radius = 0.45f;
+            teammate.AddComponent<BLVKTeammateAI>().Initialize(positions[i], new Color(0.85f, 0.12f, 0.08f), false);
         }
     }
 
