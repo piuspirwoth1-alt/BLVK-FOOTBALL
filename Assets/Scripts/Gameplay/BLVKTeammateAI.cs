@@ -18,15 +18,9 @@ public class BLVKTeammateAI : MonoBehaviour
         if (renderer != null) renderer.material.color = teamColor;
     }
 
-    private void Awake()
-    {
-        controller = GetComponent<CharacterController>();
-    }
+    private void Awake() => controller = GetComponent<CharacterController>();
 
-    private void Start()
-    {
-        ball = FindFirstObjectByType<BallController>();
-    }
+    private void Start() => ball = FindFirstObjectByType<BallController>();
 
     private void Update()
     {
@@ -35,7 +29,6 @@ public class BLVKTeammateAI : MonoBehaviour
         if (ball != null)
         {
             Vector3 ballPosition = ball.transform.position;
-            // Teammates shift toward play while retaining their formation lanes.
             target.x += Mathf.Clamp(ballPosition.x * 0.22f, -3.5f, 3.5f);
             float progress = IsHomeTeam ? ballPosition.z + 8f : 8f - ballPosition.z;
             float shift = Mathf.Clamp(progress * 0.16f, -2.5f, 5f);
