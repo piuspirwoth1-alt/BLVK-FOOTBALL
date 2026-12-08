@@ -9,7 +9,8 @@ public class BLVKOpponentAI : MonoBehaviour
     private CharacterController controller;
     private Transform ball;
     private Rigidbody ballBody;
-    private float kickCooldown;\n    private float tackledTimer;
+    private float kickCooldown;
+    private float tackledTimer;
 
     private void Awake() => controller = GetComponent<CharacterController>();
 
@@ -25,7 +26,8 @@ public class BLVKOpponentAI : MonoBehaviour
 
     private void Update()
     {
-        if (ball == null) return;\n        if (tackledTimer > 0f) { tackledTimer -= Time.deltaTime; return; }
+        if (ball == null) return;
+        if (tackledTimer > 0f) { tackledTimer -= Time.deltaTime; return; }
         kickCooldown -= Time.deltaTime;
         Vector3 direction = ball.position - transform.position;
         direction.y = 0f;
@@ -34,8 +36,7 @@ public class BLVKOpponentAI : MonoBehaviour
         {
             Vector3 move = direction.normalized;
             controller.Move(move * speed * Time.deltaTime);
-            if (move.sqrMagnitude > 0.01f)
-                transform.rotation = Quaternion.LookRotation(move);
+            if (move.sqrMagnitude > 0.01f) transform.rotation = Quaternion.LookRotation(move);
         }
         else if (kickCooldown <= 0f && ballBody != null)
         {
@@ -43,5 +44,12 @@ public class BLVKOpponentAI : MonoBehaviour
             ballBody.AddForce((towardGoal.normalized + Vector3.up * 0.12f) * kickPower, ForceMode.Impulse);
             kickCooldown = 2.2f;
         }
+    }
+
+    public void ApplyTackle(Vector3 direction)
+    {
+        tackledTimer = 1.1f;
+        if (ballBody != null && Vector3.Distance(transform.position, ball.position) < 2.4f)
+            ballBody.AddForce((direction.normalized + Vector3.up * 0.08f) * 3.2f, ForceMode.Impulse);
     }
 }
