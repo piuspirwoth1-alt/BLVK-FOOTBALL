@@ -96,3 +96,11 @@ This is still a small-sided prototype roster using capsule placeholders. The new
 - Improved passing target selection so a controlled teammate can pass to another home player, including the original user-controlled player, without selecting itself.
 
 The roster now creates 22 player actors including both goalkeepers, but the outfield actors remain simple capsules and most AI players still use basic formation movement. This is a roster-count milestone, not a finished professional 11v11 simulation. Unity compilation, collision tuning, match balancing and Android device testing are still required.
+
+
+### BLVK Football branding and welcome screen
+
+- Added an original shield-and-football app icon generator. In Unity, run **BLVK → Generate App Icon** to create and assign the Android icon.
+- The welcome/team-selection screen now includes a dedicated founder-photo area above team selection.
+- To show the founder's real photo, add the supplied image as `Assets/Resources/BLVKFounderPhoto.png` (or JPG) in the Unity project. The game loads it automatically; until then it displays an upload placeholder.
+- The founder photo must be provided by the user. No substitute face or generated likeness is used.
