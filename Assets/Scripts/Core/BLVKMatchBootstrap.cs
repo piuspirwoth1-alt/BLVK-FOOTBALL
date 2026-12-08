@@ -26,8 +26,8 @@ public class BLVKMatchBootstrap : MonoBehaviour
         CreateBall();
         CreateGoal(21f, true);
         CreateGoal(-21f, false);
-        CreateGoalkeeper(21f, homeColor);
-        CreateGoalkeeper(-21f, awayColor);
+        CreateGoalkeeper(-21f, homeColor);
+        CreateGoalkeeper(21f, awayColor);
         CreateOpponent(awayColor);
         CreateHomeSupportPlayers(homeColor);
         CreateAwaySupportPlayers(awayColor);
@@ -193,7 +193,7 @@ public class BLVKMatchBootstrap : MonoBehaviour
     private static void CreateGoalkeeper(float zPosition, Color teamColor)
     {
         GameObject keeper = GameObject.CreatePrimitive(PrimitiveType.Capsule);
-        keeper.name = zPosition > 0f ? "BLVK_Home_Goalkeeper" : "BLVK_Away_Goalkeeper";
+        keeper.name = zPosition < 0f ? "BLVK_Home_Goalkeeper" : "BLVK_Away_Goalkeeper";
         keeper.GetComponent<Renderer>().material.color = teamColor;
         Object.Destroy(keeper.GetComponent<CapsuleCollider>());
         keeper.AddComponent<BLVKGoalkeeperAI>().Initialize(zPosition);
