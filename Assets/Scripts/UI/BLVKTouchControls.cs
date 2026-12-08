@@ -3,15 +3,16 @@ using UnityEngine;
 public class BLVKTouchControls : MonoBehaviour
 {
     public static Vector2 Move { get; private set; }
-    private static bool kickRequested, passRequested, tackleRequested;
+    private static bool kickRequested, passRequested, tackleRequested, switchRequested;
     private int joystickFinger = -1;
     private Vector2 joystickStart, joystickValue;
     private const float JoystickRadius = 105f;
-    private Rect kickRect, passRect, tackleRect;
+    private Rect kickRect, passRect, tackleRect, switchRect;
 
     public static bool ConsumeKick() { bool v = kickRequested; kickRequested = false; return v; }
     public static bool ConsumePass() { bool v = passRequested; passRequested = false; return v; }
     public static bool ConsumeTackle() { bool v = tackleRequested; tackleRequested = false; return v; }
+    public static bool ConsumeSwitch() { bool v = switchRequested; switchRequested = false; return v; }
 
     private void Update()
     {
@@ -19,6 +20,7 @@ public class BLVKTouchControls : MonoBehaviour
         kickRect = new Rect(Screen.width / scale - 175f, Screen.height / scale - 155f, 135f, 105f);
         passRect = new Rect(Screen.width / scale - 315f, Screen.height / scale - 135f, 110f, 85f);
         tackleRect = new Rect(Screen.width / scale - 445f, Screen.height / scale - 135f, 110f, 85f);
+        switchRect = new Rect(Screen.width / scale - 445f, Screen.height / scale - 235f, 110f, 75f);
 
         if (Input.touchCount == 0)
         {
@@ -31,12 +33,14 @@ public class BLVKTouchControls : MonoBehaviour
         for (int i = 0; i < Input.touchCount; i++)
         {
             Touch touch = Input.GetTouch(i);
-            float uiScale = Mathf.Clamp(Screen.width / 900f, 0.75f, 1.35f);\n            Vector2 point = new Vector2(touch.position.x / uiScale, (Screen.height - touch.position.y) / uiScale);
+            float uiScale = Mathf.Clamp(Screen.width / 900f, 0.75f, 1.35f);
+            Vector2 point = new Vector2(touch.position.x / uiScale, (Screen.height - touch.position.y) / uiScale);
             if (touch.phase == TouchPhase.Began)
             {
                 if (kickRect.Contains(point)) kickRequested = true;
                 else if (passRect.Contains(point)) passRequested = true;
                 else if (tackleRect.Contains(point)) tackleRequested = true;
+                else if (switchRect.Contains(point)) switchRequested = true;
                 else if (point.x < Screen.width * 0.55f && joystickFinger == -1)
                 {
                     joystickFinger = touch.fingerId;
@@ -74,6 +78,7 @@ public class BLVKTouchControls : MonoBehaviour
         if (GUI.Button(kickRect, "SHOOT")) kickRequested = true;
         if (GUI.Button(passRect, "PASS")) passRequested = true;
         if (GUI.Button(tackleRect, "TACKLE")) tackleRequested = true;
+        if (GUI.Button(switchRect, "SWITCH")) switchRequested = true;
         GUI.color = Color.white;
     }
 }
