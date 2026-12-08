@@ -32,6 +32,7 @@ public class BLVKMatchBootstrap : MonoBehaviour
         CreateHomeSupportPlayers(homeColor);
         CreateAwaySupportPlayers(awayColor);
         gameObject.AddComponent<BLVKTouchControls>();
+        gameObject.AddComponent<BLVKPlayerSwitching>();
         BLVKMatchHUD hud = gameObject.AddComponent<BLVKMatchHUD>();
         hud.SetTeamNames(homeName, awayName);
     }
