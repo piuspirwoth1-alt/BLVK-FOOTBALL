@@ -65,3 +65,13 @@ The mobile control overlay now includes SHOOT, PASS and TACKLE actions. Passing 
 - Repaired the match bootstrap source formatting so the scene-generation script has valid line breaks.
 
 This remains an early gameplay prototype: teammate movement and pass selection need Unity playtesting and tuning. The current scene still uses placeholder capsule players and does not yet contain a full 22-player match, licensed teams, animations, or online multiplayer.
+
+
+### Team selection and adaptive graphics update
+
+- Added a pre-match selector for original fictional club teams and national-team choices.
+- The selected teams' names appear on the match scoreboard, and their kit colours are applied to the generated players.
+- Added automatic low, balanced and high graphics profiles using device RAM, graphics memory and shadow support as simple heuristics.
+- The match scene is generated only after the player presses KICK OFF.
+
+Team names and colours are prototype placeholders; no official crests, licensed kits or player likenesses are included. Adaptive settings are initial heuristics and need profiling on a range of Android devices before release. The menu and gameplay changes still require a Unity Editor compile and Android device test.
