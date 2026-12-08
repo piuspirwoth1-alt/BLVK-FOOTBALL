@@ -3,8 +3,8 @@ using UnityEngine;
 public class BLVKTouchControls : MonoBehaviour
 {
     public static Vector2 Move { get; private set; }
-    private static bool kickRequested;
-    public static bool ConsumeKick()
+    private static bool kickRequested;\n    private static bool passRequested;\n    private static bool tackleRequested;
+    public static bool ConsumePass() { bool value = passRequested; passRequested = false; return value; }\n    public static bool ConsumeTackle() { bool value = tackleRequested; tackleRequested = false; return value; }\n\n    public static bool ConsumeKick()
     {
         bool requested = kickRequested;
         kickRequested = false;
@@ -15,11 +15,11 @@ public class BLVKTouchControls : MonoBehaviour
     private Vector2 joystickStart;
     private Vector2 joystickValue;
     private const float JoystickRadius = 105f;
-    private Rect kickRect;
+    private Rect kickRect;\n    private Rect passRect;\n    private Rect tackleRect;
 
     private void Update()
     {
-        kickRect = new Rect(Screen.width - 170f, Screen.height - 150f, 130f, 110f);
+        kickRect = new Rect(Screen.width - 170f, Screen.height - 150f, 130f, 110f);\n        passRect = new Rect(Screen.width - 315f, Screen.height - 125f, 105f, 85f);\n        tackleRect = new Rect(Screen.width - 455f, Screen.height - 125f, 105f, 85f);
 
         if (Input.touchCount == 0)
         {
