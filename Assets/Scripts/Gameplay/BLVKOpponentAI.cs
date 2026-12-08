@@ -9,7 +9,7 @@ public class BLVKOpponentAI : MonoBehaviour
     private CharacterController controller;
     private Transform ball;
     private Rigidbody ballBody;
-    private float kickCooldown;
+    private float kickCooldown;\n    private float tackledTimer;
 
     private void Awake() => controller = GetComponent<CharacterController>();
 
@@ -25,7 +25,7 @@ public class BLVKOpponentAI : MonoBehaviour
 
     private void Update()
     {
-        if (ball == null) return;
+        if (ball == null) return;\n        if (tackledTimer > 0f) { tackledTimer -= Time.deltaTime; return; }
         kickCooldown -= Time.deltaTime;
         Vector3 direction = ball.position - transform.position;
         direction.y = 0f;
