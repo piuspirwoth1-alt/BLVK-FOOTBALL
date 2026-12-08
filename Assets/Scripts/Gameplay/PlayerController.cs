@@ -41,7 +41,7 @@ public class PlayerController : MonoBehaviour
             KickBall();
     }
 
-    private void KickBall()
+    private void ShootBall()
     {
         Vector3 origin = kickOrigin != null ? kickOrigin.position : transform.position + Vector3.up;
         Collider[] hits = Physics.OverlapSphere(origin, kickRadius);
