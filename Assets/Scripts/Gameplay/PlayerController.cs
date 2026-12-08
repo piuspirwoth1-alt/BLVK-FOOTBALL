@@ -37,7 +37,7 @@ public class PlayerController : MonoBehaviour
         verticalVelocity.y += Physics.gravity.y * Time.deltaTime;
         controller.Move((input * moveSpeed + verticalVelocity) * Time.deltaTime);
 
-        if (Input.GetKeyDown(KeyCode.Space) || BLVKTouchControls.KickPressed)
+        if (Input.GetKeyDown(KeyCode.Space) || BLVKTouchControls.ConsumeKick())
             KickBall();
     }
 
