@@ -75,3 +75,13 @@ This remains an early gameplay prototype: teammate movement and pass selection n
 - The match scene is generated only after the player presses KICK OFF.
 
 Team names and colours are prototype placeholders; no official crests, licensed kits or player likenesses are included. Adaptive settings are initial heuristics and need profiling on a range of Android devices before release. The menu and gameplay changes still require a Unity Editor compile and Android device test.
+
+
+### Player switching and opponent AI milestone
+
+- Added a SWITCH control to cycle through the home team's controllable outfield players.
+- Selected player movement and camera-follow target change together; unselected teammates return to formation AI.
+- Improved the basic away striker's approach position, turning and shot timing.
+- Fixed a stray escaped newline in the touch-control source that would have caused a C# syntax error.
+
+This is still a small-sided prototype roster using capsule placeholders. The new controls and AI require Unity 6 compilation and on-device testing; no APK is claimed by this source update.
