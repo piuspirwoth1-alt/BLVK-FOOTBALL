@@ -25,3 +25,22 @@ A distributable APK/AAB requires a complete Unity Editor project and a configure
 
 ## Development principles
 Keep the first playable build lightweight and responsive. Use original assets or assets with clear redistribution rights; do not copy eFootball proprietary code, models, logos, or other protected content.
+
+## Current prototype systems
+
+- Runtime-generated pitch, player, ball, opponent and goals.
+- Touch joystick and kick control for Android.
+- Player-follow and broadcast-style camera toggle.
+- Basic opponent movement and shooting.
+- Goal trigger volumes at both ends, score updates and ball reset.
+- Match HUD with score and elapsed time.
+
+## Create the first Unity scene
+
+1. Open this repository in Unity Hub using a Unity 6 editor installation.
+2. Allow Unity to import packages and compile scripts.
+3. From the Unity menu, select BLVK → Setup Android Prototype Scene.
+4. Open File → Build Profiles, select Android, and add the generated Assets/Scenes/BLVKMatch.unity scene if it is not already listed.
+5. Build an APK for direct phone testing or an AAB for Google Play.
+
+The scene setup utility also sets landscape orientation. The prototype has not yet been compiled or device-tested in this repository, so verify the Unity Console before creating a release build. An Android build also requires the Unity Android Build Support module (SDK, NDK and OpenJDK).
