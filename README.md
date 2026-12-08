@@ -58,8 +58,9 @@ The mobile control overlay now includes SHOOT, PASS and TACKLE actions. Passing 
 
 ### Team support and passing update
 
-- Added five supporting home-team players with lightweight formation-aware movement.
-- The PASS action now selects a forward teammate and directs the ball toward that player when a suitable target is available.
+- Added five supporting players for each side (ten supporting players total) with lightweight formation-aware movement.
+- The PASS action now selects a forward home-team teammate and directs the ball toward that player when a suitable target is available.
+- Away-team support players shift with the ball while maintaining their own formation lanes.
 - Replaced the placeholder centre-circle lines with a segmented circular pitch marking.
 - Repaired the match bootstrap source formatting so the scene-generation script has valid line breaks.
 
