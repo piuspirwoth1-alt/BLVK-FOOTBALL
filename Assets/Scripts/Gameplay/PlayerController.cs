@@ -55,27 +55,37 @@ public class PlayerController : MonoBehaviour
     {
         BallController ball = FindNearbyBall();
         if (ball == null) return;
-        BLVKTeammateAI[] teammates = FindObjectsByType<BLVKTeammateAI>(FindObjectsSortMode.None);
-        BLVKTeammateAI bestTarget = null;
+
+        Transform bestTarget = null;
         float bestScore = float.MaxValue;
+        GameObject mainPlayer = GameObject.Find("BLVK_Player");
+        if (mainPlayer != null && mainPlayer.transform != transform)
+            ConsiderPassTarget(mainPlayer.transform, ball, ref bestTarget, ref bestScore);
+
+        BLVKTeammateAI[] teammates = FindObjectsByType<BLVKTeammateAI>(FindObjectsSortMode.None);
         foreach (BLVKTeammateAI teammate in teammates)
         {
-            if (!teammate.IsHomeTeam) continue;
-            Vector3 offset = teammate.transform.position - transform.position;
-            if (offset.z < -1.5f || offset.magnitude > 28f) continue;
-            float score = offset.magnitude + Mathf.Abs(offset.x) * 0.18f;
-            if (score < bestScore)
-            {
-                bestScore = score;
-                bestTarget = teammate;
-            }
+            if (!teammate.IsHomeTeam || teammate.transform == transform) continue;
+            ConsiderPassTarget(teammate.transform, ball, ref bestTarget, ref bestScore);
         }
 
         Vector3 direction = bestTarget != null
-            ? (bestTarget.transform.position + Vector3.up * 0.15f - ball.transform.position).normalized
+            ? (bestTarget.position + Vector3.up * 0.15f - ball.transform.position).normalized
             : transform.forward;
         direction.y = Mathf.Clamp(direction.y, -0.05f, 0.12f);
         ball.GetComponent<Rigidbody>().AddForce(direction.normalized * 6.2f, ForceMode.Impulse);
+    }
+
+    private void ConsiderPassTarget(Transform candidate, BallController ball, ref Transform bestTarget, ref float bestScore)
+    {
+        Vector3 offset = candidate.position - transform.position;
+        if (offset.z < -1.5f || offset.magnitude > 28f) return;
+        float score = offset.magnitude + Mathf.Abs(offset.x) * 0.18f;
+        if (score < bestScore)
+        {
+            bestScore = score;
+            bestTarget = candidate;
+        }
     }
 
     private void TackleOpponent()
