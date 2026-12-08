@@ -16,7 +16,8 @@ public class BLVKMatchBootstrap : MonoBehaviour
         CreatePitch();
         CreatePlayer();
         CreateBall();
-        CreateGoal();
+        CreateGoal(21f, true);
+        CreateGoal(-21f, false);
         CreateOpponent();
         CreateLighting();
         gameObject.AddComponent<BLVKTouchControls>();
@@ -81,13 +82,20 @@ public class BLVKMatchBootstrap : MonoBehaviour
         ball.AddComponent<BallController>();
     }
 
-    private static void CreateGoal()
+    private static void CreateGoal(float zPosition, bool homeAttackingGoal)
     {
-        GameObject goal = new GameObject("BLVK_Goal_Target");
-        goal.transform.position = new Vector3(0f, 1.2f, 21f);
-        CreatePost(goal.transform, new Vector3(-3.6f, 0f, 0f));
-        CreatePost(goal.transform, new Vector3(3.6f, 0f, 0f));
+        GameObject goal = new GameObject(homeAttackingGoal ? "BLVK_Home_Goal" : "BLVK_Away_Goal");
+        goal.transform.position = new Vector3(0f, 0f, zPosition);
+        CreatePost(goal.transform, new Vector3(-3.6f, 1.2f, 0f));
+        CreatePost(goal.transform, new Vector3(3.6f, 1.2f, 0f));
         CreatePost(goal.transform, new Vector3(0f, 2.4f, 0f), new Vector3(7.2f, 0.12f, 0.12f));
+
+        BoxCollider trigger = goal.AddComponent<BoxCollider>();
+        trigger.isTrigger = true;
+        trigger.center = new Vector3(0f, 1.2f, 0f);
+        trigger.size = new Vector3(7f, 2.5f, 1.8f);
+        BLVKGoalDetector detector = goal.AddComponent<BLVKGoalDetector>();
+        detector.IsHomeAttackingGoal = homeAttackingGoal;
     }
 
     private static void CreatePost(Transform parent, Vector3 localPosition, Vector3? scale = null)
