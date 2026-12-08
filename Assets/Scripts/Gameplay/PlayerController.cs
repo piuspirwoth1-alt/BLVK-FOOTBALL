@@ -48,7 +48,7 @@ public class PlayerController : MonoBehaviour
         foreach (Collider hit in hits)
         {
             Rigidbody body = hit.attachedRigidbody;
-            if (body != null && hit.CompareTag("Ball"))
+            if (body != null && hit.GetComponentInParent<BallController>() != null)
             {
                 Vector3 direction = transform.forward + Vector3.up * (liftForce / kickForce);
                 body.AddForce(direction.normalized * kickForce, ForceMode.Impulse);
