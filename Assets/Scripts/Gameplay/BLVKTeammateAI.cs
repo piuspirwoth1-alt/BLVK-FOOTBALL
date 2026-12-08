@@ -13,7 +13,7 @@ public class BLVKTeammateAI : MonoBehaviour
     private CharacterController controller;
     private Vector3 homePosition;
     private BallController ball;
-    private static BLVKTeammateAI[] roster;
+    private static BLVKTeammateAI[] homeRoster;\n    private static BLVKTeammateAI[] awayRoster;
     private bool rosterIsHome;
     public bool IsHomeTeam { get; private set; } = true;
 
@@ -40,7 +40,7 @@ public class BLVKTeammateAI : MonoBehaviour
 
     private void OnDestroy()
     {
-        roster = null;
+        homeRoster = null;\n        awayRoster = null;
     }
 
     private void RefreshRoster()
