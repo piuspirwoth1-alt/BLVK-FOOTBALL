@@ -14,6 +14,5 @@ public class BallController : MonoBehaviour
         body.linearDamping = rollingDamping;
         body.angularDamping = 0.08f;
         body.collisionDetectionMode = CollisionDetectionMode.ContinuousDynamic;
-        gameObject.tag = "Ball";
     }
 }
