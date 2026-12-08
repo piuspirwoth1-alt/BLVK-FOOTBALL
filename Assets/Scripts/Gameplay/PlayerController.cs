@@ -55,8 +55,26 @@ public class PlayerController : MonoBehaviour
     {
         BallController ball = FindNearbyBall();
         if (ball == null) return;
-        Vector3 direction = transform.forward + Vector3.up * 0.035f;
-        ball.GetComponent<Rigidbody>().AddForce(direction.normalized * 5.5f, ForceMode.Impulse);
+        BLVKTeammateAI[] teammates = FindObjectsByType<BLVKTeammateAI>(FindObjectsSortMode.None);
+        BLVKTeammateAI bestTarget = null;
+        float bestScore = float.MaxValue;
+        foreach (BLVKTeammateAI teammate in teammates)
+        {
+            Vector3 offset = teammate.transform.position - transform.position;
+            if (offset.z < -1.5f || offset.magnitude > 28f) continue;
+            float score = offset.magnitude + Mathf.Abs(offset.x) * 0.18f;
+            if (score < bestScore)
+            {
+                bestScore = score;
+                bestTarget = teammate;
+            }
+        }
+
+        Vector3 direction = bestTarget != null
+            ? (bestTarget.transform.position + Vector3.up * 0.15f - ball.transform.position).normalized
+            : transform.forward;
+        direction.y = Mathf.Clamp(direction.y, -0.05f, 0.12f);
+        ball.GetComponent<Rigidbody>().AddForce(direction.normalized * 6.2f, ForceMode.Impulse);
     }
 
     private void TackleOpponent()
