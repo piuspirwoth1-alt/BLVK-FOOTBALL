@@ -13,18 +13,26 @@ public class BLVKMatchBootstrap : MonoBehaviour
     private void Start()
     {
         if (GameObject.Find("BLVK_Pitch") != null) return;
+        CreateLighting();
+        gameObject.AddComponent<BLVKTeamSelectionMenu>().Initialize(this);
+    }
+
+    public void BeginMatch(string homeName, string awayName, Color homeColor, Color awayColor)
+    {
         CreatePitch();
         CreatePitchMarkings();
-        CreatePlayer();
+        CreatePlayer(homeColor);
         CreateBall();
         CreateGoal(21f, true);
         CreateGoal(-21f, false);
-        CreateOpponent();
-        CreateHomeSupportPlayers();
-        CreateAwaySupportPlayers();
-        CreateLighting();
+        CreateGoalkeeper(21f, homeColor);
+        CreateGoalkeeper(-21f, awayColor);
+        CreateOpponent(awayColor);
+        CreateHomeSupportPlayers(homeColor);
+        CreateAwaySupportPlayers(awayColor);
         gameObject.AddComponent<BLVKTouchControls>();
-        gameObject.AddComponent<BLVKMatchHUD>();
+        BLVKMatchHUD hud = gameObject.AddComponent<BLVKMatchHUD>();
+        hud.SetTeamNames(homeName, awayName);
     }
 
     private static void CreatePitch()
@@ -85,12 +93,12 @@ public class BLVKMatchBootstrap : MonoBehaviour
         Object.Destroy(marking.GetComponent<Collider>());
     }
 
-    private static void CreatePlayer()
+    private static void CreatePlayer(Color homeColor)
     {
         GameObject player = GameObject.CreatePrimitive(PrimitiveType.Capsule);
         player.name = "BLVK_Player";
         player.transform.position = new Vector3(0f, 1f, -8f);
-        player.GetComponent<Renderer>().material.color = new Color(0.08f, 0.12f, 0.85f);
+        player.GetComponent<Renderer>().material.color = homeColor;
         Object.Destroy(player.GetComponent<CapsuleCollider>());
         CharacterController controller = player.AddComponent<CharacterController>();
         controller.height = 2f;
@@ -111,7 +119,7 @@ public class BLVKMatchBootstrap : MonoBehaviour
         follow.SetTarget(player.transform);
     }
 
-    private static void CreateHomeSupportPlayers()
+    private static void CreateHomeSupportPlayers(Color homeColor)
     {
         Vector3[] positions =
         {
@@ -130,11 +138,11 @@ public class BLVKMatchBootstrap : MonoBehaviour
             CharacterController controller = teammate.AddComponent<CharacterController>();
             controller.height = 2f;
             controller.radius = 0.45f;
-            teammate.AddComponent<BLVKTeammateAI>().Initialize(positions[i], new Color(0.08f, 0.12f, 0.85f));
+            teammate.AddComponent<BLVKTeammateAI>().Initialize(positions[i], homeColor);
         }
     }
 
-    private static void CreateAwaySupportPlayers()
+    private static void CreateAwaySupportPlayers(Color awayColor)
     {
         Vector3[] positions =
         {
@@ -153,16 +161,16 @@ public class BLVKMatchBootstrap : MonoBehaviour
             CharacterController controller = teammate.AddComponent<CharacterController>();
             controller.height = 2f;
             controller.radius = 0.45f;
-            teammate.AddComponent<BLVKTeammateAI>().Initialize(positions[i], new Color(0.85f, 0.12f, 0.08f), false);
+            teammate.AddComponent<BLVKTeammateAI>().Initialize(positions[i], awayColor, false);
         }
     }
 
-    private static void CreateOpponent()
+    private static void CreateOpponent(Color awayColor)
     {
         GameObject opponent = GameObject.CreatePrimitive(PrimitiveType.Capsule);
         opponent.name = "BLVK_Opponent";
         opponent.transform.position = new Vector3(5f, 1f, 10f);
-        opponent.GetComponent<Renderer>().material.color = new Color(0.85f, 0.12f, 0.08f);
+        opponent.GetComponent<Renderer>().material.color = awayColor;
         Object.Destroy(opponent.GetComponent<CapsuleCollider>());
         CharacterController controller = opponent.AddComponent<CharacterController>();
         controller.height = 2f;
@@ -179,6 +187,15 @@ public class BLVKMatchBootstrap : MonoBehaviour
         ball.GetComponent<Renderer>().material.color = Color.white;
         ball.AddComponent<Rigidbody>();
         ball.AddComponent<BallController>();
+    }
+
+    private static void CreateGoalkeeper(float zPosition, Color teamColor)
+    {
+        GameObject keeper = GameObject.CreatePrimitive(PrimitiveType.Capsule);
+        keeper.name = zPosition > 0f ? "BLVK_Home_Goalkeeper" : "BLVK_Away_Goalkeeper";
+        keeper.GetComponent<Renderer>().material.color = teamColor;
+        Object.Destroy(keeper.GetComponent<CapsuleCollider>());
+        keeper.AddComponent<BLVKGoalkeeperAI>().Initialize(zPosition);
     }
 
     private static void CreateGoal(float zPosition, bool homeAttackingGoal)
