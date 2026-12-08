@@ -48,3 +48,9 @@ The scene setup utility also sets landscape orientation. The prototype has not y
 ### Latest gameplay update
 
 The mobile control overlay now includes SHOOT, PASS and TACKLE actions. Passing applies a lower, flatter impulse than shooting. Tackling at close range briefly interrupts the opponent and can knock the ball loose. These are prototype mechanics and still need playtesting and tuning in Unity on a real Android device.
+
+### Goalkeeping and pitch update
+
+- Added two basic goalkeeper actors that track the ball laterally and attempt a clearance when it enters their immediate area.
+- Added touchlines, goal lines, a halfway line and rectangular penalty-area markings to the generated pitch.
+- Goalkeeper movement and ball clearances are early prototype AI and require tuning after Unity playtesting.
