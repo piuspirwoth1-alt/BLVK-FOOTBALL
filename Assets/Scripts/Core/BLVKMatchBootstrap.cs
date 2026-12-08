@@ -1,0 +1,85 @@
+using UnityEngine;
+
+public class BLVKMatchBootstrap : MonoBehaviour
+{
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
+    private static void EnsurePrototype()
+    {
+        if (FindFirstObjectByType<BLVKMatchBootstrap>() != null) return;
+        var root = new GameObject("BLVK Match Prototype");
+        root.AddComponent<BLVKMatchBootstrap>();
+    }
+
+    private void Start()
+    {
+        if (GameObject.Find("BLVK_Pitch") != null) return;
+        CreatePitch();
+        CreatePlayer();
+        CreateBall();
+        CreateGoal();
+        CreateLighting();
+    }
+
+    private static void CreatePitch()
+    {
+        GameObject pitch = GameObject.CreatePrimitive(PrimitiveType.Cube);
+        pitch.name = "BLVK_Pitch";
+        pitch.transform.position = new Vector3(0f, -0.25f, 0f);
+        pitch.transform.localScale = new Vector3(30f, 0.5f, 48f);
+        pitch.GetComponent<Renderer>().material.color = new Color(0.12f, 0.42f, 0.18f);
+    }
+
+    private static void CreatePlayer()
+    {
+        GameObject player = GameObject.CreatePrimitive(PrimitiveType.Capsule);
+        player.name = "BLVK_Player";
+        player.transform.position = new Vector3(0f, 1f, -8f);
+        player.GetComponent<Renderer>().material.color = new Color(0.08f, 0.12f, 0.85f);
+        Object.Destroy(player.GetComponent<CapsuleCollider>());
+        var controller = player.AddComponent<CharacterController>();
+        controller.height = 2f;
+        controller.radius = 0.45f;
+        player.AddComponent<PlayerController>();
+        Camera.main.transform.position = new Vector3(0f, 9f, -17f);
+        Camera.main.transform.rotation = Quaternion.Euler(18f, 0f, 0f);
+    }
+
+    private static void CreateBall()
+    {
+        GameObject ball = GameObject.CreatePrimitive(PrimitiveType.Sphere);
+        ball.name = "BLVK_Ball";
+        ball.transform.position = new Vector3(0f, 0.55f, -3f);
+        ball.transform.localScale = Vector3.one * 0.45f;
+        ball.GetComponent<Renderer>().material.color = Color.white;
+        ball.AddComponent<Rigidbody>();
+        ball.AddComponent<BallController>();
+    }
+
+    private static void CreateGoal()
+    {
+        GameObject goal = new GameObject("BLVK_Goal_Target");
+        goal.transform.position = new Vector3(0f, 1.2f, 21f);
+        CreatePost(goal.transform, new Vector3(-3.6f, 0f, 0f));
+        CreatePost(goal.transform, new Vector3(3.6f, 0f, 0f));
+        CreatePost(goal.transform, new Vector3(0f, 2.4f, 0f), new Vector3(7.2f, 0.12f, 0.12f));
+    }
+
+    private static void CreatePost(Transform parent, Vector3 localPosition, Vector3? scale = null)
+    {
+        GameObject post = GameObject.CreatePrimitive(PrimitiveType.Cube);
+        post.transform.SetParent(parent);
+        post.transform.localPosition = localPosition;
+        post.transform.localScale = scale ?? new Vector3(0.12f, 2.4f, 0.12f);
+        post.GetComponent<Renderer>().material.color = Color.white;
+    }
+
+    private static void CreateLighting()
+    {
+        if (FindFirstObjectByType<Light>() != null) return;
+        GameObject lightObject = new GameObject("BLVK_Sun");
+        Light light = lightObject.AddComponent<Light>();
+        light.type = LightType.Directional;
+        light.intensity = 1.2f;
+        lightObject.transform.rotation = Quaternion.Euler(50f, -30f, 0f);
+    }
+}
