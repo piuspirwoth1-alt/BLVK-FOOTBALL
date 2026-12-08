@@ -104,3 +104,15 @@ The roster now creates 22 player actors including both goalkeepers, but the outf
 - The welcome/team-selection screen now includes a dedicated founder-photo area above team selection.
 - To show the founder's real photo, add the supplied image as `Assets/Resources/BLVKFounderPhoto.png` (or JPG) in the Unity project. The game loads it automatically; until then it displays an upload placeholder.
 - The founder photo must be provided by the user. No substitute face or generated likeness is used.
+
+
+### Add the BLVK founder welcome artwork
+
+The welcome screen already loads a texture named `BLVKFounderPhoto` from Unity's Resources system. To install the supplied BLVK FOOTBALL welcome artwork:
+
+1. Download `blvk_welcome_splash_optimized.jpg` from this conversation.
+2. In the Unity project, create `Assets/Resources` if it does not exist.
+3. Copy the image there and rename it exactly `BLVKFounderPhoto.jpg`.
+4. Reopen Unity or wait for the asset import to finish, then run the match scene and check the welcome/team-selection screen.
+
+The artwork is portrait 480 × 720 and is designed for the welcome photo panel. The actual image file is supplied separately because the connected GitHub file editor can commit text/source files but cannot upload binary image assets. The image has not been committed to the repository yet.
