@@ -15,7 +15,7 @@ public class BLVKGoalDetector : MonoBehaviour
 
     private void OnTriggerEnter(Collider other)
     {
-        if (scored || !other.CompareTag("Ball")) return;
+        if (scored || other.GetComponentInParent<BallController>() == null) return;
         scored = true;
 
         BLVKMatchHUD hud = FindFirstObjectByType<BLVKMatchHUD>();
