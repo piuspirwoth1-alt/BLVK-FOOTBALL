@@ -17,7 +17,10 @@ public class BLVKMatchBootstrap : MonoBehaviour
         CreatePlayer();
         CreateBall();
         CreateGoal();
+        CreateOpponent();
         CreateLighting();
+        gameObject.AddComponent<BLVKTouchControls>();
+        gameObject.AddComponent<BLVKMatchHUD>();
     }
 
     private static void CreatePitch()
@@ -49,6 +52,22 @@ public class BLVKMatchBootstrap : MonoBehaviour
         }
         camera.transform.position = new Vector3(0f, 9f, -17f);
         camera.transform.rotation = Quaternion.Euler(18f, 0f, 0f);
+        var follow = camera.GetComponent<BLVKCameraFollow>();
+        if (follow == null) follow = camera.gameObject.AddComponent<BLVKCameraFollow>();
+        follow.SetTarget(player.transform);
+    }
+
+    private static void CreateOpponent()
+    {
+        GameObject opponent = GameObject.CreatePrimitive(PrimitiveType.Capsule);
+        opponent.name = "BLVK_Opponent";
+        opponent.transform.position = new Vector3(5f, 1f, 10f);
+        opponent.GetComponent<Renderer>().material.color = new Color(0.85f, 0.12f, 0.08f);
+        Object.Destroy(opponent.GetComponent<CapsuleCollider>());
+        CharacterController controller = opponent.AddComponent<CharacterController>();
+        controller.height = 2f;
+        controller.radius = 0.45f;
+        opponent.AddComponent<BLVKOpponentAI>();
     }
 
     private static void CreateBall()
