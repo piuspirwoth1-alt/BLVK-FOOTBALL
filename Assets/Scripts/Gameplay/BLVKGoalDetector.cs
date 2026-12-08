@@ -3,7 +3,7 @@ using UnityEngine;
 [RequireComponent(typeof(BoxCollider))]
 public class BLVKGoalDetector : MonoBehaviour
 {
-    [SerializeField] private bool isHomeAttackingGoal = true;
+    public bool IsHomeAttackingGoal { private get; set; } = true;
     private bool scored;
 
     private void Awake()
@@ -21,7 +21,7 @@ public class BLVKGoalDetector : MonoBehaviour
         BLVKMatchHUD hud = FindFirstObjectByType<BLVKMatchHUD>();
         if (hud != null)
         {
-            if (isHomeAttackingGoal) hud.AddHomeGoal();
+            if (IsHomeAttackingGoal) hud.AddHomeGoal();
             else hud.AddAwayGoal();
         }
 
