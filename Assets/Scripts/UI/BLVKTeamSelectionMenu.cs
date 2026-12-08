@@ -22,31 +22,49 @@ public class BLVKTeamSelectionMenu : MonoBehaviour
     private int awayIndex = 1;
     private GUIStyle titleStyle;
     private GUIStyle teamStyle;
+    private GUIStyle photoStyle;
+    private Texture2D founderPhoto;
 
     public void Initialize(BLVKMatchBootstrap owner) => bootstrap = owner;
 
+    private void Awake()
+    {
+        founderPhoto = Resources.Load<Texture2D>("BLVKFounderPhoto");
+    }
+
     private void OnGUI()
     {
-        float scale = Mathf.Clamp(Screen.width / 1000f, 0.75f, 1.25f);
+        float scale = Mathf.Clamp(Screen.width / 1000f, 0.68f, 1.15f);
         GUI.matrix = Matrix4x4.TRS(Vector3.zero, Quaternion.identity, Vector3.one * scale);
-        float width = 520f;
-        float height = 360f;
+        float width = 540f;
+        float height = 465f;
         float x = (Screen.width / scale - width) * 0.5f;
         float y = (Screen.height / scale - height) * 0.5f;
 
-        GUI.color = new Color(0.015f, 0.035f, 0.075f, 0.96f);
+        GUI.color = new Color(0.015f, 0.035f, 0.075f, 0.97f);
         GUI.Box(new Rect(x, y, width, height), GUIContent.none);
         GUI.color = Color.white;
         if (titleStyle == null)
-            titleStyle = new GUIStyle(GUI.skin.label) { alignment = TextAnchor.MiddleCenter, fontSize = 28, fontStyle = FontStyle.Bold };
+            titleStyle = new GUIStyle(GUI.skin.label) { alignment = TextAnchor.MiddleCenter, fontSize = 29, fontStyle = FontStyle.Bold };
         if (teamStyle == null)
-            teamStyle = new GUIStyle(GUI.skin.label) { alignment = TextAnchor.MiddleCenter, fontSize = 20, fontStyle = FontStyle.Bold };
+            teamStyle = new GUIStyle(GUI.skin.label) { alignment = TextAnchor.MiddleCenter, fontSize = 19, fontStyle = FontStyle.Bold };
+        if (photoStyle == null)
+            photoStyle = new GUIStyle(GUI.skin.label) { alignment = TextAnchor.MiddleCenter, fontSize = 14, fontStyle = FontStyle.Bold, wordWrap = true };
 
-        GUI.Label(new Rect(x + 20, y + 18, width - 40, 42), "BLVK FOOTBALL", titleStyle);
-        GUI.Label(new Rect(x + 20, y + 62, width - 40, 28), "SELECT YOUR MATCH", GUI.skin.label);
+        GUI.Label(new Rect(x + 20, y + 12, width - 40, 42), "BLVK FOOTBALL", titleStyle);
+        Rect photoRect = new Rect(x + 185, y + 58, 170, 112);
+        GUI.color = new Color(0.08f, 0.12f, 0.19f, 1f);
+        GUI.Box(photoRect, GUIContent.none);
+        GUI.color = Color.white;
+        if (founderPhoto != null)
+            GUI.DrawTexture(photoRect, founderPhoto, ScaleMode.ScaleToFit);
+        else
+            GUI.Label(new Rect(photoRect.x + 8, photoRect.y + 15, photoRect.width - 16, photoRect.height - 30),
+                "YOUR PHOTO\nHOLDING A FOOTBALL\n(UPLOAD TO ADD)", photoStyle);
+        GUI.Label(new Rect(x + 20, y + 174, width - 40, 24), "SELECT YOUR MATCH", GUI.skin.label);
 
-        if (GUI.Button(new Rect(x + 70, y + 100, 180, 38), nationalMode ? "CLUBS" : "CLUBS  ✓")) nationalMode = false;
-        if (GUI.Button(new Rect(x + 270, y + 100, 180, 38), nationalMode ? "NATIONAL TEAMS  ✓" : "NATIONAL TEAMS")) nationalMode = true;
+        if (GUI.Button(new Rect(x + 65, y + 204, 190, 34), nationalMode ? "CLUBS" : "CLUBS  ✓")) nationalMode = false;
+        if (GUI.Button(new Rect(x + 285, y + 204, 190, 34), nationalMode ? "NATIONAL TEAMS  ✓" : "NATIONAL TEAMS")) nationalMode = true;
 
         string[] teams = nationalMode ? nationalTeams : clubTeams;
         Color[] colors = nationalMode ? nationColors : clubColors;
@@ -54,23 +72,23 @@ public class BLVKTeamSelectionMenu : MonoBehaviour
         awayIndex %= teams.Length;
         if (homeIndex == awayIndex) awayIndex = (homeIndex + 1) % teams.Length;
 
-        GUI.Label(new Rect(x + 35, y + 150, 210, 30), "HOME TEAM", teamStyle);
-        GUI.Label(new Rect(x + 275, y + 150, 210, 30), "AWAY TEAM", teamStyle);
+        GUI.Label(new Rect(x + 35, y + 244, 210, 26), "HOME TEAM", teamStyle);
+        GUI.Label(new Rect(x + 295, y + 244, 210, 26), "AWAY TEAM", teamStyle);
         GUI.color = colors[homeIndex];
-        GUI.Box(new Rect(x + 75, y + 188, 130, 10), GUIContent.none);
+        GUI.Box(new Rect(x + 75, y + 274, 130, 8), GUIContent.none);
         GUI.color = Color.white;
-        GUI.Label(new Rect(x + 35, y + 202, 210, 35), teams[homeIndex], teamStyle);
+        GUI.Label(new Rect(x + 35, y + 283, 210, 30), teams[homeIndex], teamStyle);
         GUI.color = colors[awayIndex];
-        GUI.Box(new Rect(x + 315, y + 188, 130, 10), GUIContent.none);
+        GUI.Box(new Rect(x + 335, y + 274, 130, 8), GUIContent.none);
         GUI.color = Color.white;
-        GUI.Label(new Rect(x + 275, y + 202, 210, 35), teams[awayIndex], teamStyle);
+        GUI.Label(new Rect(x + 295, y + 283, 210, 30), teams[awayIndex], teamStyle);
 
-        if (GUI.Button(new Rect(x + 45, y + 250, 90, 36), "◀")) homeIndex = (homeIndex - 1 + teams.Length) % teams.Length;
-        if (GUI.Button(new Rect(x + 145, y + 250, 90, 36), "▶")) homeIndex = (homeIndex + 1) % teams.Length;
-        if (GUI.Button(new Rect(x + 285, y + 250, 90, 36), "◀")) awayIndex = (awayIndex - 1 + teams.Length) % teams.Length;
-        if (GUI.Button(new Rect(x + 385, y + 250, 90, 36), "▶")) awayIndex = (awayIndex + 1) % teams.Length;
+        if (GUI.Button(new Rect(x + 45, y + 320, 90, 32), "◀")) homeIndex = (homeIndex - 1 + teams.Length) % teams.Length;
+        if (GUI.Button(new Rect(x + 145, y + 320, 90, 32), "▶")) homeIndex = (homeIndex + 1) % teams.Length;
+        if (GUI.Button(new Rect(x + 305, y + 320, 90, 32), "◀")) awayIndex = (awayIndex - 1 + teams.Length) % teams.Length;
+        if (GUI.Button(new Rect(x + 405, y + 320, 90, 32), "▶")) awayIndex = (awayIndex + 1) % teams.Length;
 
-        if (GUI.Button(new Rect(x + 145, y + 305, 230, 42), "KICK OFF"))
+        if (GUI.Button(new Rect(x + 150, y + 378, 240, 48), "KICK OFF"))
         {
             if (homeIndex == awayIndex) awayIndex = (homeIndex + 1) % teams.Length;
             bootstrap.BeginMatch(teams[homeIndex], teams[awayIndex], colors[homeIndex], colors[awayIndex]);
