@@ -3,7 +3,13 @@ using UnityEngine;
 public class BLVKTouchControls : MonoBehaviour
 {
     public static Vector2 Move { get; private set; }
-    public static bool KickPressed { get; private set; }
+    private static bool kickRequested;
+    public static bool ConsumeKick()
+    {
+        bool requested = kickRequested;
+        kickRequested = false;
+        return requested;
+    }
 
     private int joystickFinger = -1;
     private Vector2 joystickStart;
@@ -13,7 +19,6 @@ public class BLVKTouchControls : MonoBehaviour
 
     private void Update()
     {
-        KickPressed = false;
         kickRect = new Rect(Screen.width - 170f, Screen.height - 150f, 130f, 110f);
 
         if (Input.touchCount == 0)
@@ -30,7 +35,7 @@ public class BLVKTouchControls : MonoBehaviour
             Vector2 point = new Vector2(touch.position.x, Screen.height - touch.position.y);
 
             if (touch.phase == TouchPhase.Began && kickRect.Contains(point))
-                KickPressed = true;
+                kickRequested = true;
 
             if (touch.phase == TouchPhase.Began && point.x < Screen.width * 0.55f && joystickFinger == -1)
             {
@@ -70,7 +75,7 @@ public class BLVKTouchControls : MonoBehaviour
 
         GUI.color = new Color(0.08f, 0.25f, 0.85f, 0.85f);
         if (GUI.Button(new Rect(Screen.width / scale - 175f, Screen.height / scale - 155f, 135f, 105f), "KICK"))
-            KickPressed = true;
+            kickRequested = true;
         GUI.color = Color.white;
     }
 }
