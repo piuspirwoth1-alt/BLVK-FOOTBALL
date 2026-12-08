@@ -123,13 +123,14 @@ public class BLVKMatchBootstrap : MonoBehaviour
 
     private static void CreateHomeSupportPlayers(Color homeColor)
     {
+        // Nine AI-controlled outfield players plus the user-controlled player make ten outfielders.
         Vector3[] positions =
         {
-            new Vector3(-8f, 1f, -3f),
-            new Vector3(8f, 1f, -3f),
-            new Vector3(-5f, 1f, 5f),
-            new Vector3(5f, 1f, 5f),
-            new Vector3(0f, 1f, 11f)
+            new Vector3(-9f, 1f, -15f), new Vector3(-3f, 1f, -16f),
+            new Vector3(3f, 1f, -16f), new Vector3(9f, 1f, -15f),
+            new Vector3(-8f, 1f, -4f), new Vector3(0f, 1f, -2f),
+            new Vector3(8f, 1f, -4f),
+            new Vector3(-6f, 1f, 8f), new Vector3(6f, 1f, 8f)
         };
 
         for (int i = 0; i < positions.Length; i++)
@@ -146,13 +147,14 @@ public class BLVKMatchBootstrap : MonoBehaviour
 
     private static void CreateAwaySupportPlayers(Color awayColor)
     {
+        // Nine supporting outfielders plus the pressing striker make ten away outfielders.
         Vector3[] positions =
         {
-            new Vector3(-8f, 1f, 3f),
-            new Vector3(8f, 1f, 3f),
-            new Vector3(-5f, 1f, -5f),
-            new Vector3(5f, 1f, -5f),
-            new Vector3(0f, 1f, -11f)
+            new Vector3(-9f, 1f, 15f), new Vector3(-3f, 1f, 16f),
+            new Vector3(3f, 1f, 16f), new Vector3(9f, 1f, 15f),
+            new Vector3(-8f, 1f, 4f), new Vector3(0f, 1f, 5f),
+            new Vector3(8f, 1f, 4f),
+            new Vector3(-6f, 1f, -8f), new Vector3(6f, 1f, -8f)
         };
 
         for (int i = 0; i < positions.Length; i++)
@@ -171,7 +173,7 @@ public class BLVKMatchBootstrap : MonoBehaviour
     {
         GameObject opponent = GameObject.CreatePrimitive(PrimitiveType.Capsule);
         opponent.name = "BLVK_Opponent";
-        opponent.transform.position = new Vector3(5f, 1f, 10f);
+        opponent.transform.position = new Vector3(0f, 1f, -10f);
         opponent.GetComponent<Renderer>().material.color = awayColor;
         Object.Destroy(opponent.GetComponent<CapsuleCollider>());
         CharacterController controller = opponent.AddComponent<CharacterController>();
